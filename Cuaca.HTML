@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌈 Rainbow Weather App</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(270deg, #ff0080, #ff8c00, #ffee00, #00ff88, #00bfff, #8a2be2);
+    background-size: 1200% 1200%;
+    animation: rainbow 12s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+  }
+
+  @keyframes rainbow {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  .container {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 35px 25px;
+    width: 90%;
+    max-width: 900px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    animation: fadeIn 1.2s ease;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  h1 {
+    font-size: 2.2em;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  p {
+    opacity: 0.9;
+    font-size: 0.95em;
+    margin-bottom: 25px;
+  }
+
+  .search-box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .search-box input {
+    flex: 1;
+    min-width: 250px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: none;
+    font-size: 1em;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    outline: none;
+  }
+
+  .search-box input::placeholder {
+    color: rgba(255,255,255,0.8);
+  }
+
+  .search-box button {
+    background: linear-gradient(90deg, #ff00cc, #3333ff, #00ffcc);
+    background-size: 200% auto;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .search-box button:hover {
+    background-position: right center;
+    transform: scale(1.05);
+  }
+
+  .weather-card {
+    margin-top: 35px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    padding: 20px;
+    transition: all 0.3s ease;
+  }
+
+  .weather-card:hover {
+    transform: scale(1.02);
+  }
+
+  .weather-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .weather-main img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .temp {
+    font-size: 52px;
+    font-weight: 700;
+    background: linear-gradient(45deg, #ff0000, #ff9900, #00ff99, #0066ff, #cc00ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+    gap: 15px;
+    margin-top: 25px;
+  }
+
+  .info {
+    background: rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .info label {
+    display: block;
+    font-size: 0.85em;
+    opacity: 0.9;
+  }
+
+  .info .value {
+    font-weight: 600;
+    font-size: 1.1em;
+    margin-top: 5px;
+  }
+
+  iframe {
+    width: 100%;
+    height: 220px;
+    border: 0;
+    border-radius: 15px;
+    margin-top: 25px;
+  }
+
+  footer {
+    margin-top: 25px;
+    font-size: 0.85em;
+    opacity: 0.85;
+    background: linear-gradient(90deg, #ff0080, #ff8c00, #00ffcc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌈 Rainbow Weather App</h1>
+    <p>Temukan cuaca kota kamu dengan nuansa pelangi cerah dan hangat!</p>
+
+    <div class="search-box">
+      <input id="query" type="text" placeholder="Masukkan nama kota...">
+      <button id="searchBtn">Lihat Cuaca</button>
+    </div>
+
+    <div class="weather-card" id="weatherCard" style="display:none;">
+      <div class="weather-main">
+        <img id="condIcon" src="" alt="">
+        <div>
+          <div id="place" style="font-size:1.4em;font-weight:600;">—</div>
+          <div class="temp" id="bigTemp">—</div>
+          <div id="conditionText">—</div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info"><label>Negara</label><div class="value" id="country">—</div></div>
+        <div class="info"><label>Provinsi</label><div class="value" id="region">—</div></div>
+        <div class="info"><label>Kecamatan</label><div class="value" id="kecamatan">—</div></div>
+        <div class="info"><label>Suhu (°C)</label><div class="value" id="temp">—</div></div>
+        <div class="info"><label>Longitude</label><div class="value" id="lon">—</div></div>
+        <div class="info"><label>Latitude</label><div class="value" id="lat">—</div></div>
+      </div>
+
+      <iframe id="mapArea" title="Map"></iframe>
+    </div>
+
+    <footer>🌦️ Powered by WeatherAPI | Desain Tema Pelangi oleh Arif</footer>
+  </div>
+
+<script>
+const API_KEY = "a9f28977ef8e4cb681f51027250610";
+const btn = document.getElementById('searchBtn');
+const queryEl = document.getElementById('query');
+const card = document.getElementById('weatherCard');
+
+const el = {
+  place: document.getElementById('place'),
+  bigTemp: document.getElementById('bigTemp'),
+  condText: document.getElementById('conditionText'),
+  icon: document.getElementById('condIcon'),
+  country: document.getElementById('country'),
+  region: document.getElementById('region'),
+  kecamatan: document.getElementById('kecamatan'),
+  temp: document.getElementById('temp'),
+  lon: document.getElementById('lon'),
+  lat: document.getElementById('lat'),
+  map: document.getElementById('mapArea')
+};
+
+async function fetchWeather(q){
+  try{
+    const url = `https://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${encodeURIComponent(q)}&aqi=no`;
+    const res = await fetch(url);
+    if(!res.ok) throw new Error("Lokasi tidak ditemukan");
+    const data = await res.json();
+    render(data);
+  }catch(e){
+    alert("❌ Gagal mengambil data cuaca: " + e.message);
+  }
+}
+
+function render(data){
+  const loc = data.location;
+  const cur = data.current;
+  card.style.display = "block";
+
+  el.place.textContent = `${loc.name}, ${loc.region}`;
+  el.bigTemp.textContent = cur.temp_c + "°C";
+  el.condText.textContent = cur.condition.text;
+  el.icon.src = "https:" + cur.condition.icon;
+  el.country.textContent = loc.country;
+  el.region.textContent = loc.region;
+  el.kecamatan.textContent = loc.name;
+  el.temp.textContent = cur.temp_c + " °C";
+  el.lon.textContent = loc.lon;
+  el.lat.textContent = loc.lat;
+  el.map.src = `https://www.openstreetmap.org/export/embed.html?bbox=${loc.lon-0.05}%2C${loc.lat-0.05}%2C${loc.lon+0.05}%2C${loc.lat+0.05}&layer=mapnik&marker=${loc.lat}%2C${loc.lon}`;
+}
+
+btn.addEventListener('click',()=>{
+  const q = queryEl.value.trim();
+  if(q) fetchWeather(q);
+});
+
+queryEl.addEventListener('keydown',e=>{
+  if(e.key==="Enter") btn.click();
+});
+</script>
+</body>
+</html>
